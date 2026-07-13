@@ -1,0 +1,202 @@
+/* --- DARK / LIGHT MODE VARIABLENI BOSHLANISHI --- */
+:root {
+  /* Default: Dark Mode ranglari */
+  --bg-sidebar: #1e1e1e;
+  --bg-main: #110e0e;
+  --bg-header: #1e1e1e;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --link-color: white;
+  --link-active-bg: #2e2e2e;
+  --card-bg: #161920;
+  --card-border: #1e2330;
+  --clock-border: #334155;
+}
+
+[data-theme='light'] {
+  /* Light Mode ranglari */
+  --bg-sidebar: #f1f5f9;
+  --bg-main: #ffffff;
+  --bg-header: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --link-color: #334155;
+  --link-active-bg: #e2e8f0;
+  --card-bg: #f8fafc;
+  --card-border: #e2e8f0;
+  --clock-border: #cbd5e1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wrap {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 40vh;
+  background-color: var(--bg-sidebar);
+  /* O'zgardi */
+  border-right: 1px solid orange;
+  padding: 20px;
+  color: orange;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  background-color: var(--bg-header);
+  /* O'zgardi */
+  padding: 20px;
+  color: orange;
+  border-bottom: 1px solid orange;
+  transition: background-color 0.3s ease;
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+  background-color: var(--bg-main);
+  /* O'zgardi */
+  overflow-y: auto;
+  color: var(--text-main);
+  /* Qo'shildi */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* -------------------SIDEBAR ------------------- */
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.side_logo h1 {
+  font-size: 35px;
+  font-weight: bold;
+  color: orange;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.side_logo span {
+  font-size: 20px;
+  color: var(--text-main);
+  /* O'zgardi */
+  text-align: center;
+}
+
+.all_links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.all_links a {
+  text-decoration: none;
+  color: var(--link-color);
+  /* O'zgardi */
+  font-size: 20px;
+  transition: all 0.3s ease-in-out;
+  padding-left: 10px;
+  border-left: 3px solid transparent;
+}
+
+.all_links a:hover {
+  color: orange;
+  border-left: 3px solid orange;
+}
+
+.all_links a.active {
+  color: orange;
+  border-left: 3px solid orange;
+  background-color: var(--link-active-bg);
+  /* O'zgardi */
+  padding-block: 5px;
+}
+
+.dark_mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dark_mode button {
+  background-color: rgba(255, 166, 0, 0.14);
+  border: none;
+  padding: 5px 10px;
+  color: var(--text-main);
+  /* O'zgardi */
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  border-radius: 5px;
+  border: 1px solid orange;
+}
+
+.dark_mode button:hover,
+.dark_mode button.active-theme {
+  /* Faol rejim uchun */
+  background-color: orange;
+  color: black;
+}
+
+/* --------------------------HEADER -------------------------- */
+.header_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.realtime_clock {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: transparent;
+  padding: 5px 0;
+}
+
+.clock_date {
+  color: var(--text-muted);
+  /* O'zgardi */
+  font-size: 14px;
+  font-weight: 400;
+  border-right: 1px solid var(--clock-border);
+  /* O'zgardi */
+  padding-right: 15px;
+}
+
+.clock_time {
+  color: orange;
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+/* --- SAHIFALARDAGI KARTALAR UCHUN STILLAR (Buni qo'shib qo'ying) --- */
+.users_page div,
+.repiest_list div,
+.products_list div,
+.comments_list div {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  color: var(--text-main) !important;
+}
