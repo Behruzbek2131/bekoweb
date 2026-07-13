@@ -1,21 +1,24 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const Repiest = () => {
     const [repiest, setRepiest] = useState([]);
     const [loading, setLoading] = useState(true);
-
-    const [currentPage, setCurrentPage] = useState(1);
-    const repiestPerPage = 5;
+    
+    // URL-dagi parametrlarni boshqarish uchun hook
+    const [searchParams, setSearchParams] = useSearchParams();
+    
+    // Agar URL-da 'page' bo'lsa o'qiydi, bo'lmasa default 1-bet bo'ladi
+    const currentPage = parseInt(searchParams.get("page")) || 1;
+    const repiestPerPage = 6;
 
     useEffect(() => {
-        // Haqiqiy ishlaydigan recipes endpointi
         fetch('https://dummyjson.com/recipes?limit=0')
             .then((res) => {
                 if (!res.ok) throw new Error("Tarmoqda xatolik");
                 return res.json();
             })
             .then((data) => {
-                // Kelgan ma'lumotni saqlaymiz
                 setRepiest(data.recipes || []); 
                 setLoading(false);
             })
@@ -24,6 +27,11 @@ const Repiest = () => {
                 setLoading(false);
             });
     }, []);
+
+    // Sahifa o'zgarganda URL-ni yangilash funksiyasi (KESH vazifasini bajaradi)
+    const handlePageChange = (newPage) => {
+        setSearchParams({ page: newPage });
+    };
 
     const indexOfLastRepiest = currentPage * repiestPerPage;
     const indexOfFirstRepiest = indexOfLastRepiest - repiestPerPage;
@@ -44,35 +52,24 @@ const Repiest = () => {
                     <div 
                         key={item.id} 
                         style={{ 
-                            background: '#161920', 
+                            background: 'var(--card-bg)', 
                             padding: '15px', 
                             borderRadius: '8px', 
-                            border: '1px solid #1e2330', 
-                            color: '#f8fafc',
+                            border: '1px solid var(--card-border)', 
+                            color: 'var(--text-main)',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '15px'
                         }}
                     >
-                        {/* Retsept rasmi */}
                         <img 
                             src={item.image} 
                             alt={item.name} 
-                            style={{ 
-                                width: '60px', 
-                                height: '60px', 
-                                borderRadius: '8px', 
-                                objectFit: 'cover',
-                                background: '#0f1115'
-                            }} 
+                            style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover', background: '#0f1115' }} 
                         />
                         <div>
-                            {/* Retsept nomi */}
-                            <h3 style={{ margin: '0 0 5px 0', fontSize: '18px', fontWeight: '600' }}>
-                                {item.name}
-                            </h3>
-                            {/* Oshxona turi va Tayyorlanish vaqti */}
-                            <p style={{ margin: '0', fontSize: '13px', color: '#94a3b8' }}>
+                            <h3 style={{ margin: '0 0 5px 0', fontSize: '18px', fontWeight: '600' }}>{item.name}</h3>
+                            <p style={{ margin: '0', fontSize: '13px', color: 'var(--text-muted)' }}>
                                 <span style={{ color: 'orange' }}>{item.cuisine}</span> • {item.prepTimeMinutes + item.cookTimeMinutes} daqiqa
                             </p>
                         </div>
@@ -81,48 +78,30 @@ const Repiest = () => {
             </div>
 
             {/* Pagination boshqaruvi */}
-            <div style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                gap: '20px',
-                marginTop: '30px',
-                paddingTop: '20px',
-                borderTop: '1px solid #1e2330'
-            }}>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', marginTop: '30px', paddingTop: '20px', borderTop: '1px solid var(--card-border)' }}>
                 <button
-                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                    onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
                     disabled={currentPage === 1}
                     style={{
-                        background: currentPage === 1 ? '#1e2330' : 'orange',
-                        color: currentPage === 1 ? '#64748b' : '#110e0e',
-                        border: 'none',
-                        padding: '10px 20px',
-                        borderRadius: '6px',
-                        fontWeight: '600',
-                        cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-                        transition: 'opacity 0.2s'
+                        background: currentPage === 1 ? 'var(--card-border)' : 'orange',
+                        color: currentPage === 1 ? 'var(--text-muted)' : '#110e0e',
+                        border: 'none', padding: '10px 20px', borderRadius: '6px', fontWeight: '600', cursor: currentPage === 1 ? 'not-allowed' : 'pointer'
                     }}
                 >
                     Oldingi
                 </button>
 
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>
+                <span style={{ color: 'var(--text-main)', fontWeight: '500' }}>
                     {currentPage} / {totalPages || 1}
                 </span>
 
                 <button
-                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                    onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
                     disabled={currentPage === totalPages || totalPages === 0}
                     style={{
-                        background: currentPage === totalPages || totalPages === 0 ? '#1e2330' : 'orange',
-                        color: currentPage === totalPages || totalPages === 0 ? '#64748b' : '#110e0e',
-                        border: 'none',
-                        padding: '10px 20px',
-                        borderRadius: '6px',
-                        fontWeight: '600',
-                        cursor: currentPage === totalPages || totalPages === 0 ? 'not-allowed' : 'pointer',
-                        transition: 'opacity 0.2s'
+                        background: currentPage === totalPages || totalPages === 0 ? 'var(--card-border)' : 'orange',
+                        color: currentPage === totalPages || totalPages === 0 ? 'var(--text-muted)' : '#110e0e',
+                        border: 'none', padding: '10px 20px', borderRadius: '6px', fontWeight: '600', cursor: currentPage === totalPages || totalPages === 0 ? 'not-allowed' : 'pointer'
                     }}
                 >
                     Keyingi
